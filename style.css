@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  --bg: #111211;
+  --panel: #1b1e1b;
+  --panel-hover: #242824;
+  --orange: #f28a2e;
+  --text: #f5f3ee;
+  --muted: #a7aaa2;
+  --border: rgba(242, 138, 46, .22);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 38px 18px 28px;
+  display: flex;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(242, 138, 46, .10), transparent 430px),
+    var(--bg);
+  color: var(--text);
+  font-family: "Manrope", Arial, sans-serif;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("./logo-watermark.png") center / 500px no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.page { width: 100%; max-width: 470px; position: relative; z-index: 1; }
+.brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.logo { display: block; width: min(270px, 78%); height: auto; object-fit: contain; }
+.brand-caption { color: #85877f; font-size: 10px; font-weight: 800; letter-spacing: .19em; text-align: center; }
+
+.intro { padding: 24px 5px 30px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px rgba(242,138,46,.7); }
+h1 { margin: 0 0 14px; color: var(--orange); font-size: clamp(31px, 7.5vw, 42px); line-height: 1.15; letter-spacing: -.055em; }
+h1 span { color: var(--orange); }
+.description { max-width: 390px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+.section-heading { margin-bottom: 16px; }
+.section-heading h2 { margin: 0 0 5px; font-size: 21px; letter-spacing: -.035em; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.links { display: flex; flex-direction: column; gap: 10px; }
+.link-card {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(110deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.link-card:hover { transform: translateY(-2px); border-color: rgba(242,138,46,.65); background: var(--panel-hover); }
+.link-card:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.link-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(242,138,46,.12); color: var(--orange); font-size: 21px; font-weight: 800; }
+.avito-icon { font-size: 23px; }
+.instagram-icon { font-size: 27px; }
+.link-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 2px; }
+.link-copy strong { font-size: 14px; font-weight: 800; }
+.link-copy small { color: var(--muted); font-size: 11px; }
+.arrow { color: var(--orange); font-size: 20px; }
+
+footer { padding: 28px 0 5px; text-align: center; }
+.footer-mark { color: var(--orange); font-size: 20px; }
+footer p { margin: 5px 0 2px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+footer small { color: #85877f; font-size: 11px; }
+
+@media (max-width: 420px) {
+  body { padding: 28px 16px 22px; }
+  .intro { padding-top: 18px; }
+  .link-card { min-height: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+.link-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.link-icon svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.social-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.max-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
