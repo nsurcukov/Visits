@@ -153,3 +153,61 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* ===== Мобильные анимации ===== */
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  touch-action: manipulation;
+  background-position: 0 calc(var(--gy, 0) * -.25px), 0 0, 0 0; /* сетка плывёт при скролле */
+}
+.link-card { min-height: 84px; }
+.link-card.tap { background: var(--bone); color: var(--ink); }
+.link-card.tap .link-copy small { color: var(--ink); }
+.contacts-title { margin-bottom: 6px; }
+.contacts-lead { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.sub-title { margin: 38px 0 14px; font-size: 22px; font-weight: 900; }
+
+/* бегущая полоса */
+.hazard { position: relative; overflow: hidden; background: none; }
+.hazard::before {
+  content: ""; position: absolute; inset: 0 -56px;
+  background: repeating-linear-gradient(-45deg, var(--orange) 0 14px, var(--ink) 14px 28px);
+  animation: stripes 1.4s linear infinite;
+}
+@keyframes stripes { to { transform: translateX(39.6px); } }
+
+/* вывеска включается */
+.js .hero { animation: slam .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes slam {
+  from { opacity: 0; transform: translate(10px, 14px) scale(.96); box-shadow: 0 0 0 var(--orange); }
+}
+.js .hero-logo { animation: neon 1.2s .35s both; }
+@keyframes neon {
+  0% { opacity: 0; } 8% { opacity: 1; } 12% { opacity: .15; } 20% { opacity: 1; }
+  26% { opacity: .35; } 34%, 100% { opacity: 1; }
+}
+.js .hero-text { animation: rise .6s .8s both ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* появление при прокрутке */
+.js .rv { opacity: 0; }
+.js .rv.in { opacity: 1; animation: slideL .6s cubic-bezier(.2, 1.2, .4, 1) var(--d, 0s) backwards; }
+.js .service.rv.in:nth-child(even) { animation-name: slideR; }
+@keyframes slideL { from { opacity: 0; transform: translateX(-36px) rotate(-1.5deg); } }
+@keyframes slideR { from { opacity: 0; transform: translateX(36px) rotate(1.5deg); } }
+
+/* привлекаем внимание к подписке */
+.pulse .link-icon { animation: wiggle 3s 2.5s infinite; }
+@keyframes wiggle {
+  0%, 70%, 100% { transform: none; }
+  74% { transform: rotate(-10deg) scale(1.1); } 80% { transform: rotate(8deg) scale(1.1); }
+  86% { transform: rotate(-5deg); } 92% { transform: rotate(3deg); }
+}
+.links:first-of-type .arrow { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translate(4px, -4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .js .rv { opacity: 1; }
+}

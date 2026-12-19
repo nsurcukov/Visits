@@ -31,3 +31,43 @@ if (phoneText && CONTACTS.phone) {
     ? `+${d[0]} ${d.slice(1, 4)} ${d.slice(4, 7)}-${d.slice(7, 9)}-${d.slice(9)}`
     : CONTACTS.phone;
 }
+
+// ===== Анимации для телефона =====
+const cards = document.querySelectorAll(".link-card");
+
+// Отклик на касание: вспышка и лёгкая вибрация (где поддерживается)
+cards.forEach((card) => {
+  card.addEventListener("pointerdown", () => {
+    card.classList.add("tap");
+    if (navigator.vibrate) navigator.vibrate(12);
+    setTimeout(() => card.classList.remove("tap"), 220);
+  });
+});
+
+// Плавное появление блоков при прокрутке
+const reveal = [...document.querySelectorAll(".rv")];
+reveal.forEach((el) => {
+  const i = [...el.parentNode.children].indexOf(el);
+  el.style.setProperty("--d", `${Math.min(i, 5) * 0.09}s`);
+});
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveal.forEach((el) => io.observe(el));
+} else {
+  reveal.forEach((el) => el.classList.add("in"));
+}
+
+// Сетка на фоне чуть смещается при скролле
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    document.body.style.setProperty("--gy", scrollY);
+    ticking = false;
+  });
+}, { passive: true });
