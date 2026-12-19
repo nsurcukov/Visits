@@ -1,425 +1,155 @@
 :root {
   color-scheme: dark;
-
-  --bg: #111211;
-  --panel: #1b1e1b;
-  --panel-hover: #242824;
-
+  --ink: #151412;
+  --steel: #262522;
+  --bone: #f2efe8;
+  --muted: #a9a69d;
   --orange: #f28a2e;
-  --text: #f5f3ee;
-  --muted: #a7aaa2;
-
-  --border: rgba(242, 138, 46, .22);
-  --border-hover: rgba(242, 138, 46, .65);
+  --bw: 3px;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 38px 18px 28px;
-  overflow: hidden;
+  padding: 28px 16px 36px;
   display: flex;
   justify-content: center;
-
-  position: relative;
-  isolation: isolate;
-
   background:
-    radial-gradient(ellipse at 50% 0%,
-      rgba(242, 138, 46, .10),
-      transparent 430px),
-    var(--bg);
-
-  color: var(--text);
+    linear-gradient(rgba(242,239,232,.035) 1px, transparent 1px) 0 0 / 100% 36px,
+    linear-gradient(90deg, rgba(242,239,232,.035) 1px, transparent 1px) 0 0 / 36px 100%,
+    var(--ink);
+  color: var(--bone);
   font-family: "Exo 2", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page { width: 100%; max-width: 560px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Фоновый логотип */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-
-  background: url("./logo-watermark.png") center / 500px no-repeat;
-
-  opacity: .06;
-  pointer-events: none;
-  z-index: -1;
+/* Вывеска */
+.hero {
+  border: var(--bw) solid var(--bone);
+  background: var(--ink);
+  box-shadow: 10px 10px 0 var(--orange);
+  padding: 22px 22px 24px;
 }
-
-/* Основной контейнер */
-
-.page {
+.hero-logo {
+  display: block;
   width: 100%;
-  max-width: 470px;
-
-  position: relative;
-  z-index: 1;
+  height: auto;
+  margin: 0 auto 6px;
 }
-
-/* Вступительный блок */
-
-.intro {
-  padding: 24px 5px 30px;
-  text-align: center;
-}
-
-h1,
-.section-heading h2,
-.link-copy strong {
-  font-family: "Exo 2", sans-serif;
-  font-weight: 700;
-}
-
-h1 {
+.hero-text {
+  margin: 14px 0 0;
+  padding-top: 16px;
+  border-top: var(--bw) solid var(--bone);
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  line-height: 1.3;
+  max-width: 32ch;
 }
 
-.section-heading h2 {
-  letter-spacing: -0.035em;
+/* Полоса-предупреждение */
+.hazard {
+  height: 22px;
+  margin: 38px 0 28px;
+  background: repeating-linear-gradient(-45deg, var(--orange) 0 14px, var(--ink) 14px 28px);
+  border-block: var(--bw) solid var(--bone);
 }
 
-
-.link-copy strong {
-  font-size: 15px;
-}
-
-.link-copy small {
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-h1 span {
-  color: var(--orange);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-
-  color: var(--orange);
-
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .15em;
+/* Услуги */
+.services { display: grid; gap: 0; border: var(--bw) solid var(--bone); }
+.service { padding: 16px 18px; }
+.service + .service { border-top: var(--bw) solid var(--bone); }
+.service h2 {
+  margin: 0 0 4px;
+  font-size: clamp(34px, 9vw, 46px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
   text-transform: uppercase;
+  letter-spacing: -.02em;
 }
+.service:nth-child(2) h2 { color: var(--orange); }
+.service p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-
-  border-radius: 50%;
-  background: var(--orange);
-
-  box-shadow: 0 0 12px rgba(242, 138, 46, .7);
+/* Контакты */
+.contacts-title {
+  margin: 44px 0 16px;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.1;
 }
-
-.description {
-  max-width: 390px;
-  margin: 0 auto;
-
-  color: var(--muted);
-
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* Заголовок контактов */
-
-.section-heading {
-  margin-bottom: 16px;
-}
-
-.section-heading h2 {
-  margin: 0 0 5px;
-
-  font-size: 21px;
-  letter-spacing: -.035em;
-}
-
-.section-heading p {
-  margin: 0;
-
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* Список карточек */
-
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Карточка контакта */
-
+.links { display: flex; flex-direction: column; gap: 14px; }
 .link-card {
-  min-height: 72px;
-  padding: 12px 16px;
-
   display: flex;
   align-items: center;
   gap: 14px;
-
-  border: 1px solid var(--border);
-  border-radius: 15px;
-
-  background:
-    linear-gradient(110deg,
-      rgba(255, 255, 255, .045),
-      rgba(255, 255, 255, .018));
-
-  color: var(--text);
+  min-height: 76px;
+  padding: 10px 16px 10px 10px;
+  border: var(--bw) solid var(--bone);
+  background: var(--steel);
+  color: var(--bone);
   text-decoration: none;
-
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    background .25s ease,
-    box-shadow .25s ease;
+  box-shadow: 6px 6px 0 var(--orange);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
 }
-
-/* Наведение */
-
-.link-card:hover {
-  transform: translateY(-3px);
-
-  border-color: var(--border-hover);
-  background: var(--panel-hover);
-
-  box-shadow:
-    0 5px 20px rgba(242, 138, 46, .10);
+.link-card:hover, .link-card:focus-visible {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--orange);
+  background: var(--orange);
+  color: var(--ink);
 }
-
-/* Нажатие */
-
-.link-card:active {
-  transform: scale(.985);
-}
-
-/* Навигация с клавиатуры */
-
-.link-card:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 4px;
-}
-
-/* Иконки */
+.link-card:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+.link-card:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--orange); }
+.link-card:hover .link-copy small, .link-card:focus-visible .link-copy small { color: var(--ink); }
 
 .link-icon {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 12px;
-
-  background: rgba(242, 138, 46, .12);
-
-  color: var(--orange);
+  width: 56px; height: 56px; flex: 0 0 56px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink);
+  border: var(--bw) solid var(--bone);
 }
-
-.link-icon svg {
-  width: 38px;
-  height: 38px;
-  display: block;
-}
-
-.max-icon {
-  width: 38px;
-  height: 38px;
-  display: block;
-  object-fit: contain;
-}
-
-/* Instagram */
-
+.link-icon svg { width: 36px; height: 36px; display: block; }
+.max-icon { width: 36px; height: 36px; object-fit: contain; display: block; }
 .instagram-icon {
-  width: 44px;
-  height: 44px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 12px;
-
-  background: linear-gradient(45deg,
-      #ffdc80,
-      #fcaf45,
-      #f77737,
-      #e1306c,
-      #c13584,
-      #833ab4,
-      #5851db);
+  width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(45deg, #ffdc80, #fcaf45, #f77737, #e1306c, #c13584, #833ab4, #5851db);
 }
+.instagram-icon svg { width: 26px; height: 26px; }
 
-.instagram-icon svg {
-  width: 29px;
-  height: 29px;
-}
+.link-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.link-copy strong { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; }
+.link-copy small { color: var(--muted); font-size: 14px; }
+.arrow { font-size: 26px; font-weight: 900; line-height: 1; }
 
-/* Текст карточек */
+/* Главная кнопка: звонок */
+.phone-card { background: var(--orange); color: var(--ink); box-shadow: 6px 6px 0 var(--bone); }
+.phone-card .link-icon { background: var(--ink); color: var(--orange); }
+.phone-card .link-copy small { color: var(--ink); font-weight: 600; }
+.phone-card:hover, .phone-card:focus-visible { background: var(--bone); box-shadow: 2px 2px 0 var(--orange); }
 
-.link-copy {
-  min-width: 0;
-  flex: 1;
+.link-card.is-disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.link-card.is-disabled:hover { transform: none; background: var(--steel); color: var(--bone); }
 
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.link-copy strong {
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.link-copy small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* Стрелка */
-
-.arrow {
-  flex-shrink: 0;
-
-  color: var(--orange);
-  font-size: 20px;
-
-  transition: transform .25s ease;
-}
-
-.link-card:hover .arrow {
-  transform: translate(3px, -3px);
-}
-
-/* Неактивная ссылка */
-
-.link-card.is-disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-/* Подвал */
-
-footer {
-  padding: 28px 0 5px;
-  text-align: center;
-}
-
-footer p {
-  margin: 5px 0 2px;
-
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-footer small {
-  color: #85877f;
-  font-size: 11px;
-}
-
-/* Адаптация для телефонов */
+.foot { margin-top: 38px; padding-top: 14px; border-top: var(--bw) solid var(--bone); color: var(--muted); font-size: 14px; font-weight: 600; }
 
 @media (max-width: 420px) {
-  body {
-    padding: 28px 16px 22px;
-  }
-
-  .intro {
-    padding-top: 18px;
-  }
-
-  .link-card {
-    min-height: 68px;
-    padding: 10px 12px;
-    gap: 12px;
-  }
-
-  .section-heading h2 {
-    font-size: 20px;
-  }
-
-  .description {
-    font-size: 13px;
-  }
+  body { padding: 20px 12px 28px; }
+  .hero { padding: 16px 14px 18px; box-shadow: 7px 7px 0 var(--orange); }
+  .hero-text { font-size: 17px; }
+  .link-copy strong { font-size: 18px; }
+  .link-icon { width: 50px; height: 50px; flex-basis: 50px; }
 }
-
-/* Устройства без мыши */
-
 @media (hover: none) {
-  .link-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
+  .link-card:hover { transform: none; box-shadow: 6px 6px 0 var(--orange); background: var(--steel); color: var(--bone); }
+  .phone-card:hover { background: var(--orange); color: var(--ink); box-shadow: 6px 6px 0 var(--bone); }
+  .link-card:hover .link-copy small { color: var(--muted); }
+  .phone-card:hover .link-copy small { color: var(--ink); }
 }
-
-/* Отключение анимации по настройкам пользователя */
-
 @media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.link-card {
-  animation: fadeUp .5s ease both;
-}
-
-.link-card:nth-child(2) {
-  animation-delay: .08s;
-}
-
-.link-card:nth-child(3) {
-  animation-delay: .16s;
-}
-
-.link-card:nth-child(4) {
-  animation-delay: .24s;
-}
-
-.link-card:nth-child(5) {
-  animation-delay: .32s;
-}
-
-.link-card:nth-child(6) {
-  animation-delay: .40s;
+  * { scroll-behavior: auto !important; transition: none !important; }
 }
